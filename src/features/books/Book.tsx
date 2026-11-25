@@ -1,0 +1,32 @@
+import ProgresBar from "../../components/ProgresBar/ProgresBar";
+import { BookType } from "../../types/book"
+
+interface BookProps {
+    book: BookType;
+}
+
+
+function Book({book} : BookProps) {
+    return (
+        <article className="flex h-auto w-full flex-row items-center gap-6 rounded-2xl border-4 border-accent bg-sidebar p-6 shadow-lg">
+            <img
+                src={book.image}
+                alt={`Cover of ${book.title}`}
+                className="h-auto w-32 shrink-0 rounded-xl object-cover sm:w-40"
+            />
+
+            <div className="flex min-w-0 flex-1 flex-col gap-4">
+                <h2 className="text-2xl font-semibold leading-tight sm:text-3xl">{book.title}</h2>
+                <p className="text-xl text-light/80">{book.description}</p>
+
+                <ProgresBar currentTime={book.activePage} targetTime={book.totalPage} />
+
+                <p className="text-base text-gray">
+                    {book.activePage} / {book.totalPage} pages
+                </p>
+            </div>
+        </article>
+    );
+}
+
+export default Book
