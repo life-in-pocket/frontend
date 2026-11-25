@@ -1,6 +1,7 @@
 import { useState } from "react";
 import Sidebar from "../features/sidebar/Sidebar";
 import Book from "../features/books/Book";
+import CreateBook from "../features/books/CreateBook";
 import { BookType } from "../types/book";
 
 function Library() {
@@ -20,15 +21,15 @@ function Library() {
                     <Sidebar />
                     <main className="grid grid-cols-1 grid-rows-[9rem_1fr] min-h-screen p-8">
                         
-                        <section className="w-full py-8">
+                        <section className="flex flex-col w-full py-8 gap-8">
                             {books.map((book) => (
                                 <Book
                                     key={book.id}
                                     book={book}
                                 />
                             ))}
+                            <CreateBook onSave={() => {}} isEditing={true} />
                         </section>
-
                     </main>
                 </div>
     );
