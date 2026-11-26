@@ -31,6 +31,11 @@ function Library() {
         ]);
     };
 
+    const handleDeleteBook = (idBook: number) => {
+        let newBooks = books.filter((book) => idBook != book.id);
+        setBooks(newBooks);
+    }
+
     return (
         <div className="grid grid-cols-[18rem_1fr] min-h-screen">
             <Sidebar />
@@ -42,7 +47,7 @@ function Library() {
                         className={`absolute top-2 right-2 p-2 rounded-lg transition-colors cursor-pointer hover:text-blue-600 ${
                             isEditing 
                                 ? "text-gray-500" 
-                                : "text-gray-100 "
+                                : "text-gray-100"
                             }`}
                         aria-label="Edit block"
                     >
@@ -67,6 +72,8 @@ function Library() {
                         <Book
                             key={book.id}
                             book={book}
+                            isEditing={isEditing}
+                            onDelete={() => handleDeleteBook(book.id)}
                         />
                     ))}
                     <CreateBook onCreate={handleCreateBook} isEditing={isEditing} />
