@@ -6,32 +6,73 @@ import { BookType } from "../types/book";
 
 function Library() {
 
-    const [books] = useState<BookType[]>([
+    const [books, setBooks] = useState<BookType[]>([
         {
             id: 1,
             title: "1984",
             description: "A dystopian novel",
-            activePage: 120,
+            actualPage: 120,
             totalPage: 334,
         },
     ]);
+    const [isEditing, setIsEditing] = useState<boolean>(false);
+
+    const handleCreateBook = (title: string, actualPage: number, totalPage: number, image?: string) => {
+        setBooks((prevBooks) => [
+            ...prevBooks,
+            {
+                id: prevBooks.length + 1,
+                title,
+                description: "",
+                actualPage,
+                totalPage,
+                image,
+            },
+        ]);
+    };
 
     return (
         <div className="grid grid-cols-[18rem_1fr] min-h-screen">
-                    <Sidebar />
-                    <main className="grid grid-cols-1 grid-rows-[9rem_1fr] min-h-screen p-8">
-                        
-                        <section className="flex flex-col w-full py-8 gap-8">
-                            {books.map((book) => (
-                                <Book
-                                    key={book.id}
-                                    book={book}
-                                />
-                            ))}
-                            <CreateBook onSave={() => {}} isEditing={true} />
-                        </section>
-                    </main>
-                </div>
+            <Sidebar />
+            <main className="grid grid-cols-1 grid-rows-[auto_1fr] min-h-screen p-8">
+                <header className="flex justify-end">
+                    <button
+                        type="button"
+                        onClick={() => setIsEditing((prev) => !prev)}
+                        className={`absolute top-2 right-2 p-2 rounded-lg transition-colors cursor-pointer hover:text-blue-600 ${
+                            isEditing 
+                                ? "text-gray-500" 
+                                : "text-gray-100 "
+                            }`}
+                        aria-label="Edit block"
+                    >
+                        <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="32"
+                            height="32"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                        >
+                            <path d="M12 20h9" />
+                            <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+                        </svg>
+                    </button>
+                </header>
+                <section className="flex flex-col w-full py-8 gap-8">
+                    {books.map((book) => (
+                        <Book
+                            key={book.id}
+                            book={book}
+                        />
+                    ))}
+                    <CreateBook onCreate={handleCreateBook} isEditing={isEditing} />
+                </section>
+            </main>
+        </div>
     );
 }
 

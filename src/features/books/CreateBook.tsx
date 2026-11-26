@@ -1,24 +1,28 @@
 import { useState } from "react";
 import CreateBookForm from "./CreateBookForm";
 
-interface CreateBookkProps {
-    onSave: () => void;
+interface CreateBookProps {
+    onCreate: (title: string, actualPage: number, totalPage: number, image?: string) => void;
     isEditing: boolean;
 }
 
-function CreateBook({ onCreate, onClose, isEditing }: CreateBookkProps) {
+function CreateBook({ onCreate, isEditing }: CreateBookProps) {
     const [isFormOpen, setIsFormOpen] = useState(false);
+
+    function handleClose() {
+        setIsFormOpen(false);
+    }
 
     return (
         <>
             {isFormOpen && (
-                <CreateBookForm onCreate={onCreate} onClose={onClose}/>
+                <CreateBookForm onCreate={onCreate} onClose={handleClose}/>
             )}
 
             <button
                 type="button"
                 onClick={() => setIsFormOpen(true)}
-                aria-label="Add Block"
+                aria-label="Add Book"
                 className={`${
                     isEditing ? "" : "hidden"
                 } relative isolate flex h-auto min-h-56 w-full flex-row items-center justify-center gap-6 rounded-2xl bg-sidebar p-6 shadow-lg cursor-pointer before:absolute before:inset-0 before:-z-10 before:rounded-[inherit] before:bg-primary/20 before:content-[''] hover:before:opacity-40`}

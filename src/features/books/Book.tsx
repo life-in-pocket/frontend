@@ -19,10 +19,10 @@ function Book({book} : BookProps) {
                 <h2 className="text-2xl font-semibold leading-tight sm:text-3xl">{book.title}</h2>
                 <p className="text-xl text-light/80">{book.description}</p>
 
-                <ProgresBar currentTime={book.activePage} targetTime={book.totalPage} />
+                <ProgresBar currentTime={book.actualPage} targetTime={book.totalPage} />
 
                 <p className="text-base text-gray">
-                    {book.activePage} / {book.totalPage} pages
+                    {book.actualPage} / {book.totalPage} pages
                 </p>
             </div>
         </article>

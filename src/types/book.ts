@@ -1,6 +1,6 @@
 export interface BookType {
     id: number;
-    activePage: number;
+    actualPage: number;
     totalPage: number;
     title: string
     description: string
