@@ -1,27 +1,30 @@
-import BlockForm from "../../components/BlockForm/BlockForm";
+import BlockForm, { FormInputClass } from "../../components/BlockForm/BlockForm";
 import ProgresBar from "../../components/ProgresBar/ProgresBar";
 import { useState } from "react";
-import { FormContainerClass, FormInputClass } from "../../components/BlockForm/BlockForm";
 import { BookType } from "../../types/book";
 
 interface EditBookFormProps {
     onClose: () => void;
     onDelete: () => void;
     onSave: (title: string, actualPage: number, totalPage: number, image?: string) => void
-    isEditing: boolean;
     book: BookType;
 }
 
-function EditBookForm({ onClose, onDelete, onSave, isEditing, book }: EditBookFormProps) {
+function EditBookForm({ onClose, onDelete, onSave, book }: EditBookFormProps) {
 
     const [temporaryTitle, setTemporaryTitle] = useState<string>(book.title);
     const [temporaryActualPage, setTemporaryActualPage] = useState<number>(book.actualPage);
     const [temporaryTotalPage, setTemporaryTotalPage] = useState<number>(book.totalPage);
-    const [temporaryImage, setTemporaryImage] = useState<string | undefined>(book.image);
-    
+    const [temporaryImage, setTemporaryImage] = useState<string>(book.image ?? "");
+
     const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
-        event?.preventDefault;
-        onSave(temporaryTitle, temporaryActualPage, temporaryTotalPage, temporaryImage);
+        event.preventDefault();
+        onSave(
+            temporaryTitle,
+            temporaryActualPage,
+            temporaryTotalPage,
+            temporaryImage.trim() || undefined,
+        );
         onClose();
     }
 
@@ -31,61 +34,105 @@ function EditBookForm({ onClose, onDelete, onSave, isEditing, book }: EditBookFo
     };
 
     return (
-        <>
-            <BlockForm
-                onClose={onClose}
-                onSubmit={handleSubmit}
-                onDelete={onDelete}
-                title="Edit block"
-                buttons
-                buttonName="delete"
-            >
-                <div className={FormContainerClass}>
-                    <label htmlFor="block-title">Title:</label>
+        <BlockForm
+            onClose={onClose}
+            onSubmit={handleSubmit}
+            onDelete={onDelete}
+            title="Edit book"
+            buttons
+            buttonName="Delete"
+        >
+            <div className="flex flex-row items-start gap-6">
+                <div className="flex w-40 shrink-0 flex-col gap-2">
+                    <label htmlFor="book-image" className="text-xl">Image:</label>
+
+                    <div className="flex h-56 w-full items-center justify-center overflow-hidden rounded-xl border-2 border-accent bg-background">
+                        {temporaryImage.trim() ? (
+                            <img
+                                src={temporaryImage.trim()}
+                                alt="Book cover preview"
+                                className="h-full w-full object-cover"
+                            />
+                        ) : (
+                            <svg
+                                aria-hidden="true"
+                                focusable="false"
+                                width="64"
+                                height="64"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth="1.5"
+                            >
+                                <rect x="3" y="3" width="18" height="18" rx="2" />
+                                <circle cx="8.5" cy="8.5" r="1.5" />
+                                <path d="m21 15-5-5L5 21" />
+                            </svg>
+                        )}
+                    </div>
+
                     <input
-                        className={FormInputClass}
-                        type="text"
-                        id="block-title"
-                        name="block-title"
-                        value={temporaryTitle}
-                        onChange={(event) => setTemporaryTitle(event.target.value)}
-                        required
+                        className={`${FormInputClass} w-full text-base`}
+                        type="url"
+                        id="book-image"
+                        name="book-image"
+                        placeholder="Cover URL"
+                        value={temporaryImage}
+                        onChange={(e) => setTemporaryImage(e.target.value)}
                     />
                 </div>
 
-                <div className={FormContainerClass}>
-                    <label htmlFor="block-time">Time:</label>
-                    <input
-                        className={FormInputClass}
-                        type="number"
-                        id="block-time"
-                        name="block-time"
-                        value={temporaryActualPage}
-                        step="0.5"
-                        min="0"
-                        max="24"
-                        onChange={(event) => setTemporaryActualPage(parseNumber(event.target.value, book.actualPage))}
-                    />
-                </div>
+                <div className="flex min-w-0 flex-1 flex-col gap-3">
+                    <div className="flex items-center gap-2">
+                        <label htmlFor="book-title" className="w-32 shrink-0">Title:</label>
+                        <input
+                            className={`${FormInputClass} min-w-0 flex-1`}
+                            type="text"
+                            id="book-title"
+                            name="book-title"
+                            value={temporaryTitle}
+                            onChange={(event) => setTemporaryTitle(event.target.value)}
+                            required
+                        />
+                    </div>
 
-                <div className={FormContainerClass}>
-                    <label htmlFor="block-target">Target:</label>
-                    <input
-                        className={FormInputClass}
-                        type="number"
-                        id="block-target"
-                        name="block-target"
-                        value={temporaryTotalPage}
-                        step="0.5"
-                        min="0"
-                        max="24"
-                        onChange={(event) => setTemporaryTotalPage(parseNumber(event.target.value, book.totalPage))}
-                    />
-                </div>
+                    <div className="flex items-center gap-2">
+                        <label htmlFor="book-actual-page" className="w-32 shrink-0">Actual Page:</label>
+                        <input
+                            className={`${FormInputClass} min-w-0 flex-1`}
+                            type="number"
+                            id="book-actual-page"
+                            name="book-actual-page"
+                            value={temporaryActualPage}
+                            step="1"
+                            min="0"
+                            max={temporaryTotalPage}
+                            onChange={(event) => setTemporaryActualPage(
+                                Math.min(temporaryTotalPage, Math.max(0, parseNumber(event.target.value, temporaryActualPage)))
+                            )}
+                        />
+                    </div>
 
-                <ProgresBar currentTime={book.actualPage} targetTime={book.totalPage} />
-            </BlockForm>
-        </>
+                    <div className="flex items-center gap-2">
+                        <label htmlFor="book-total-page" className="w-32 shrink-0">Total Page:</label>
+                        <input
+                            className={`${FormInputClass} min-w-0 flex-1`}
+                            type="number"
+                            id="book-total-page"
+                            name="book-total-page"
+                            value={temporaryTotalPage}
+                            step="1"
+                            min="1"
+                            onChange={(event) => setTemporaryTotalPage(
+                                Math.max(1, parseNumber(event.target.value, temporaryTotalPage))
+                            )}
+                        />
+                    </div>
+
+                    <ProgresBar currentTime={temporaryActualPage} targetTime={temporaryTotalPage} />
+                </div>
+            </div>
+        </BlockForm>
     )
 }
 

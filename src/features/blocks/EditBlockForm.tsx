@@ -39,7 +39,7 @@ function EditBlockForm({ onClose, onDelete, onSave, initialTitle, initialTime, i
             title="Edit block"
             buttons
             buttonName="delete"
-        >
+        >            
             <div className={FormContainerClass}>
                 <label htmlFor="block-title">Title:</label>
                 <input

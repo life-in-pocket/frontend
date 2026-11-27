@@ -17,7 +17,7 @@ function Book({book, isEditing, onDelete} : BookProps) {
 
     return (
         <div>
-            <article className="flex h-auto min-h-56 w-full flex-row items-center gap-6 rounded-2xl border-4 border-accent bg-sidebar p-6 shadow-lg">
+            <article onClick={() => setIsFormOpen(true)} className="flex h-auto min-h-56 w-full flex-row items-center gap-6 rounded-2xl border-4 border-accent bg-sidebar p-6 shadow-lg">
                 <img
                     src={book.image}
                     alt={`Cover of ${book.title}`}
@@ -41,7 +41,6 @@ function Book({book, isEditing, onDelete} : BookProps) {
                     onClose={() => setIsFormOpen(false)}
                     onDelete={onDelete}
                     onSave={() => {}}
-                    isEditing={isEditing} 
                     book={book}
                 />
             }
