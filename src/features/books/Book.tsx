@@ -36,10 +36,10 @@ function Book({ book, isEditing, onDelete }: BookProps) {
 
     return (
         <div>
-            <CardShell onFormOpen={() => setIsFormOpen(true)}>
+            <CardShell onFormOpen={() => setIsFormOpen(true)} variant="book">
                 <CardCover image={image ?? ""} title={title} />
                 <CardBody>
-                    <CardHeader title={title} />
+                    <CardHeader title={title} className="text-2xl font-semibold leading-tight sm:text-3xl" />
                     <CardText description={book.description} />
                     <CardProgress current={actual} total={total} />
                 </CardBody>

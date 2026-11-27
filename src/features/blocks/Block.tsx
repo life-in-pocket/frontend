@@ -7,6 +7,11 @@ import { updateTime, updateTask, updateDescription, UpdateBlockPayload } from ".
 import { Task } from "../../types/block";
 import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
+import CardShell from "../../components/Card/CardShell";
+import CardBody from "../../components/Card/CardBody";
+import CardHeader from "../../components/Card/CardHeader";
+import CardProgress from "../../components/Card/CardProgress";
+import CardTimeControl from "../../components/Card/CardTimeControl";
 
 interface BlockProps {
     block: Task;
@@ -39,19 +44,6 @@ function Block({ block, deleteBlock, isEditing, refreshTasks }: BlockProps) {
         opacity: isDragging ? 0.5 : 1,
     };
 
-    const changeTime = (delta: number, event: React.MouseEvent<HTMLButtonElement>) => {
-        event.stopPropagation();
-        if (isTimeUpdating) return;
-        const newTime = time + delta;
-        if (newTime < 0) return;
-
-        setIsTimeUpdating(true);
-        updateTime(block.id, newTime)
-            .then(() => setTime(newTime))
-            .catch((error) => console.error(`Failed to update time for block ${block.id}:`, error))
-            .finally(() => setIsTimeUpdating(false));
-    };
-
     const handleSaveMethod = (updatedBlock: UpdateBlockPayload) => {
         updateTask(block.id, updatedBlock)
             .then(() => {
@@ -78,71 +70,36 @@ function Block({ block, deleteBlock, isEditing, refreshTasks }: BlockProps) {
 
     return (
         <div ref={setNodeRef} style={style} {...attributes} {...(isEditing ? listeners : {})}>
-            <article
-                className="relative isolate flex flex-col gap-3 rounded-2xl border-4 border-accent p-4 before:absolute before:inset-0 before:-z-10 before:rounded-xl before:bg-accent before:opacity-40 before:content-['']"
-                onClick={() => openEditor()}
-            >
-                <h3 className="text-[2rem] font-semibold">{title}</h3>
+            
+            <CardShell onFormOpen={openEditor} variant="block">
+                <CardBody>
+                    <CardHeader title={title} className="text-[2rem] font-semibold"/>
+                    <CardTimeControl time={time} onSetTime={setTime} timeChange={0.5} blockId={block.id} />
+                    <CardProgress current={time} total={target} />
+                </CardBody>
+                <p className="text-l">target: {time}/{target}</p>
+            </CardShell>
 
-                <div className="flex items-center justify-center gap-10">
-                    {!isEditing && (
-                        <button
-                            type="button"
-                            onClick={(event) => {
-                                changeTime(-0.5, event)
-                                closeEditor()
-                            }}
-                            disabled={isTimeUpdating}
-                            aria-label="Decrise time"
-                            className="cursor-pointer"
-                        >
-                            <svg aria-hidden="true" focusable="false" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                                <path d="M1 12H23" />
-                            </svg>
-                        </button>
-                    )}
+            {isEditing && isEditingBlock && (
+                <EditBlockForm
+                    onClose={closeEditor}
+                    onDelete={deleteBlock}
+                    onSave={handleSaveMethod}
+                    initialTitle={title}
+                    initialTime={time}
+                    initialTarget={target}
+                    initialIsActiveBlock={isActive}
+                />
+            )}
 
-                        <span className="text-[1.5rem]">{time} hours</span>
+            {!isEditing && isEditingBlock && (
+                <BlockNote
+                    onClose={closeEditor}
+                    onSave={handleSaveDescription}
+                    block={{ ...block, description }}
+                />
+            )}
 
-                    {!isEditing && (
-                        <button
-                            type="button"
-                            onClick={(event) => {
-                                changeTime(0.5, event)
-                                closeEditor()
-                            }}                        disabled={isTimeUpdating}
-                            aria-label="Increase time"
-                            className="cursor-pointer"
-                        >
-                            <svg aria-hidden="true" focusable="false" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                                <path d="M12 1V23M1 12H23" />
-                            </svg>
-                        </button>
-                    )}
-                </div>
-
-                <ProgresBar currentTime={time} targetTime={target} />
-                <p className="text-xl">target: {time}/{target}</p>
-
-                {isEditing && isEditingBlock && (
-                    <EditBlockForm
-                        onClose={closeEditor}
-                        onDelete={deleteBlock}
-                        onSave={handleSaveMethod}
-                        initialTitle={title}
-                        initialTime={time}
-                        initialTarget={target}
-                        initialIsActiveBlock={isActive}
-                    />
-                )}
-                {!isEditing && isEditingBlock && (
-                    <BlockNote
-                        onClose={closeEditor}
-                        onSave={handleSaveDescription}
-                        block={{ ...block, description }}
-                    />
-                )}
-            </article>
         </div>
     );
 }

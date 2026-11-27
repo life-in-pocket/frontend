@@ -9,7 +9,7 @@ interface CreateBlockFormProps {
     target?: number;
 }
 
-function CreateBlockForm({ onCreate, onClose, title, time, target = 1 }: CreateBlockFormProps) {
+function CreateBlockForm({ onCreate, onClose, title = "New Block", time = 1, target = 2 }: CreateBlockFormProps) {
     const handleCreate = ({ title: newTitle, current, target: newTarget }: CardFormValues) => {
         onCreate(newTitle, current, newTarget);
     };
