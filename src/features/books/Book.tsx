@@ -2,7 +2,12 @@ import ProgresBar from "../../components/ProgresBar/ProgresBar";
 import { BookType } from "../../types/book"
 import { useState } from "react";
 import EditBookForm from "./EditBookForm";
-import React from "react";
+import CardShell from "../../components/Card/CardShell";
+import CardCover from "../../components/Card/CardCover";
+import CardBody from "../../components/Card/CardBody";
+import CardHeader from "../../components/Card/CardHeader";
+import CardText from "../../components/Card/CardText";
+import CardProgress from "../../components/Card/CardProgress";
 
 interface BookProps {
     book: BookType;
@@ -17,24 +22,14 @@ function Book({book, isEditing, onDelete} : BookProps) {
 
     return (
         <div>
-            <article onClick={() => setIsFormOpen(true)} className="flex h-auto min-h-56 w-full flex-row items-center gap-6 rounded-2xl border-4 border-accent bg-sidebar p-6 shadow-lg">
-                <img
-                    src={book.image}
-                    alt={`Cover of ${book.title}`}
-                    className="h-auto w-32 shrink-0 rounded-xl object-cover sm:w-40"
-                />
-
-                <div className="flex min-w-0 flex-1 flex-col gap-4">
-                    <h2 className="text-2xl font-semibold leading-tight sm:text-3xl">{book.title}</h2>
-                    <p className="text-xl text-light/80">{book.description}</p>
-
-                    <ProgresBar currentTime={book.actualPage} targetTime={book.totalPage} />
-
-                    <p className="text-base text-gray">
-                        {book.actualPage} / {book.totalPage} pages
-                    </p>
-                </div>
-            </article>
+            <CardShell onFormOpen={() => setIsFormOpen(true)} >
+                <CardCover image={book.image ?? ""} title={book.title} />
+                <CardBody>
+                    <CardHeader title={book.title} />
+                    <CardText description={book.description} />
+                    <CardProgress current={book.actualPage} total={book.totalPage} />
+                </CardBody>
+            </CardShell>
 
             {isEditing && isFormOpen &&
                 <EditBookForm 
