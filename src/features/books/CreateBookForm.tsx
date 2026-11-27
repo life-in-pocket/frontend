@@ -1,131 +1,32 @@
-import BlockForm, { FormInputClass } from "../../components/BlockForm/BlockForm"
-import { useState } from "react";
-import ProgresBar from "../../components/ProgresBar/ProgresBar";
+import CardCreateForm from "../../components/Card/CardCreateForm";
+import { CardFormValues } from "../../components/Card/cardFormUtils";
 
 interface CreateBookFormProps {
-    onCreate: (title: string, actualPage: number, totalPage: number, image?: string) => void
-    onClose: () => void
+    onCreate: (title: string, actualPage: number, totalPage: number, image?: string) => void;
+    onClose: () => void;
 }
 
-function CreateBookForm({onCreate, onClose}: CreateBookFormProps) {
-
-    const [temporaryImage, setTemporaryImage] = useState<string>("");
-    const [temporaryTitle, setTemporaryTitle] = useState<string>("");
-    const [temporaryActualPage, setTemporaryActualPage] = useState<number>(1);
-    const [temporaryTotalPage, setTemporaryTotalPage] = useState<number>(2);
-
-    const parseNumber = (value: string, fallback: number) => {
-        const parsed = Number.parseInt(value, 10);
-        return Number.isNaN(parsed) ? fallback : parsed;
-    };
-
-    const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
-        event.preventDefault();
-        onCreate(
-            temporaryTitle.trim(),
-            temporaryActualPage,
-            temporaryTotalPage,
-            temporaryImage.trim() || undefined,
-        );
-        onClose();
+function CreateBookForm({ onCreate, onClose }: CreateBookFormProps) {
+    const handleCreate = ({ title, current, target, image }: CardFormValues) => {
+        onCreate(title, current, target, image);
     };
 
     return (
-        <BlockForm onClose={onClose} onSubmit={handleSubmit} title="Create New Book" buttons buttonName="Cancel">
-
-            <div className="flex flex-row items-start gap-6">
-                <div className="flex w-40 shrink-0 flex-col gap-2">
-                    <label htmlFor="book-image" className="text-xl">Image:</label>
-
-                    <div className="flex h-56 w-full items-center justify-center overflow-hidden rounded-xl border-2 border-accent bg-background">
-                        {temporaryImage.trim() ? (
-                            <img
-                                src={temporaryImage.trim()}
-                                alt="Book cover preview"
-                                className="h-full w-full object-cover"
-                            />
-                        ) : (
-                            <svg
-                                aria-hidden="true"
-                                focusable="false"
-                                width="64"
-                                height="64"
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                strokeWidth="1.5"
-                            >
-                                <rect x="3" y="3" width="18" height="18" rx="2" />
-                                <circle cx="8.5" cy="8.5" r="1.5" />
-                                <path d="m21 15-5-5L5 21" />
-                            </svg>
-                        )}
-                    </div>
-
-                    <input
-                        className={`${FormInputClass} w-full text-base`}
-                        type="url"
-                        id="book-image"
-                        name="book-image"
-                        placeholder="Cover URL"
-                        value={temporaryImage}
-                        onChange={(e) => setTemporaryImage(e.target.value)}
-                    />
-                </div>
-
-                <div className="flex min-w-0 flex-1 flex-col gap-3">
-                    <div className="flex items-center gap-2">
-                        <label htmlFor="book-title" className="w-32 shrink-0">Title:</label>
-                        <input
-                            className={`${FormInputClass} min-w-0 flex-1`}
-                            type="text"
-                            id="book-title"
-                            name="book-title"
-                            value={temporaryTitle}
-                            onChange={(e) => setTemporaryTitle(e.target.value)}
-                            required
-                        />
-                    </div>
-
-                    <div className="flex items-center gap-2">
-                        <label htmlFor="book-actual-page" className="w-32 shrink-0">Actual Page:</label>
-                        <input
-                            className={`${FormInputClass} min-w-0 flex-1`}
-                            type="number"
-                            id="book-actual-page"
-                            name="book-actual-page"
-                            value={temporaryActualPage}
-                            step="1"
-                            min="0"
-                            max={temporaryTotalPage}
-                            onChange={(e) => setTemporaryActualPage(
-                                Math.min(temporaryTotalPage, Math.max(0, parseNumber(e.target.value, temporaryActualPage)))
-                            )}
-                        />
-                    </div>
-
-                    <div className="flex items-center gap-2">
-                        <label htmlFor="book-total-page" className="w-32 shrink-0">Total Page:</label>
-                        <input
-                            className={`${FormInputClass} min-w-0 flex-1`}
-                            type="number"
-                            id="book-total-page"
-                            name="book-total-page"
-                            value={temporaryTotalPage}
-                            step="1"
-                            min="1"
-                            onChange={(e) => setTemporaryTotalPage(
-                                Math.max(1, parseNumber(e.target.value, temporaryTotalPage))
-                            )}
-                        />
-                    </div>
-
-                    <ProgresBar currentTime={temporaryActualPage} targetTime={temporaryTotalPage} />
-                </div>
-            </div>
-
-        </BlockForm>
-    )
+        <CardCreateForm
+            formTitle="Create New Book"
+            idPrefix="book"
+            initialValues={{ title: "New Book", current: 1, target: 2 }}
+            currentLabel="Actual Page:"
+            targetLabel="Total Page:"
+            onCreate={handleCreate}
+            onClose={onClose}
+            showImage
+            minCurrent={0}
+            minTarget={1}
+            step={1}
+            clampCurrentToTarget
+        />
+    );
 }
 
-export default CreateBookForm
+export default CreateBookForm;
