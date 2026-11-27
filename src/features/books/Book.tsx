@@ -1,13 +1,12 @@
-import ProgresBar from "../../components/ProgresBar/ProgresBar";
-import { BookType } from "../../types/book"
 import { useState } from "react";
-import EditBookForm from "./EditBookForm";
 import CardShell from "../../components/Card/CardShell";
 import CardCover from "../../components/Card/CardCover";
 import CardBody from "../../components/Card/CardBody";
 import CardHeader from "../../components/Card/CardHeader";
 import CardText from "../../components/Card/CardText";
 import CardProgress from "../../components/Card/CardProgress";
+import EditBookForm from "./EditBookForm";
+import { BookType } from "../../types/book";
 
 interface BookProps {
     book: BookType;
@@ -15,32 +14,47 @@ interface BookProps {
     onDelete: () => void
 }
 
+function Book({ book, isEditing, onDelete }: BookProps) {
+    const [isFormOpen, setIsFormOpen] = useState<boolean>(false);
+    const [title, setTitle] = useState<string>(book.title);
+    const [actual, setActual] = useState<number>(book.actualPage);
+    const [total, setTotal] = useState<number>(book.totalPage);
+    const [image, setImage] = useState<string | undefined>(book.image);
 
-function Book({book, isEditing, onDelete} : BookProps) {
-
-    const [isFormOpen, setIsFormOpen] = useState<boolean>(false)
+    const handleSaveMethod = (
+        newTitle: string,
+        newActual: number,
+        newTotal: number,
+        newImage?: string,
+    ) => {
+        setTitle(newTitle);
+        setActual(newActual);
+        setTotal(newTotal);
+        setImage(newImage);
+        setIsFormOpen(false);
+    };
 
     return (
         <div>
-            <CardShell onFormOpen={() => setIsFormOpen(true)} >
-                <CardCover image={book.image ?? ""} title={book.title} />
+            <CardShell onFormOpen={() => setIsFormOpen(true)}>
+                <CardCover image={image ?? ""} title={title} />
                 <CardBody>
-                    <CardHeader title={book.title} />
+                    <CardHeader title={title} />
                     <CardText description={book.description} />
-                    <CardProgress current={book.actualPage} total={book.totalPage} />
+                    <CardProgress current={actual} total={total} />
                 </CardBody>
             </CardShell>
 
-            {isEditing && isFormOpen &&
-                <EditBookForm 
+            {isEditing && isFormOpen && (
+                <EditBookForm
                     onClose={() => setIsFormOpen(false)}
                     onDelete={onDelete}
-                    onSave={() => {}}
-                    book={book}
+                    onSave={handleSaveMethod}
+                    book={{ ...book, title, actualPage: actual, totalPage: total, image }}
                 />
-            }
+            )}
         </div>
     );
 }
 
-export default Book
+export default Book;
