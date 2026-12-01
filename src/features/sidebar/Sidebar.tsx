@@ -40,9 +40,9 @@ function Sidebar() {
                         </NavLink>
                     </li>
                     <li>
-                        <span aria-disabled="true" className="cursor-not-allowed opacity-50">
-                            Media
-                        </span>
+                        <NavLink to="/library" className={navLinkClass}>
+                            Library
+                        </NavLink>
                     </li>
                 </ul>
             </nav>
