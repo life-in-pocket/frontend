@@ -1,6 +1,6 @@
 import { NavLink, useNavigate } from 'react-router-dom';
 import { useEffect, useState } from 'react';
-import { getUser } from '../../api/tasks';
+import { getUser } from '../../api/users';
 import { deleteToken } from '../../api/tokenStorage';
 
 const navLinkClass = ({ isActive }: { isActive: boolean }) =>

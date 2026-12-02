@@ -7,6 +7,7 @@ import CardText from "../../components/Card/CardText";
 import CardProgress from "../../components/Card/CardProgress";
 import EditBookForm from "./EditBookForm";
 import { BookType } from "../../types/book";
+import { updateBook } from "../../api/books";
 
 interface BookProps {
     book: BookType;
@@ -27,11 +28,14 @@ function Book({ book, isEditing, onDelete }: BookProps) {
         newTotal: number,
         newImage?: string,
     ) => {
-        setTitle(newTitle);
-        setActual(newActual);
-        setTotal(newTotal);
-        setImage(newImage);
-        setIsFormOpen(false);
+        updateBook(book.id, { title: newTitle, actualPage: newActual, totalPage: newTotal, image: newImage })
+            .then((updatedBook) => {
+                setTitle(updatedBook.title);
+                setActual(updatedBook.actualPage);
+                setTotal(updatedBook.totalPage);
+                setImage(updatedBook.image);
+                setIsFormOpen(false);
+            });
     };
 
     return (

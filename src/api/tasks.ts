@@ -1,5 +1,5 @@
 import request from "./client";
-import type { Task, StatisticBlock, CircleBlock } from "../types/block";
+import type { Task } from "../types/block";
 import type { User } from "../types/user";
 
 interface ApiTask {
@@ -46,18 +46,20 @@ export interface UpdateBlockPayload {
     isActive: boolean;
 }
 
+const PATH = "/days";
+
 export const getTasks = async (date: string): Promise<Task[]> => {
-    const data = await request<ApiDayTask[]>(`/days/${date}/tasks`);
+    const data = await request<ApiDayTask[]>(`${PATH}/${date}/tasks`);
     return data.map(mapBlock);
 };
 
 export const getAllTasks = async (date: string): Promise<Task[]> => {
-    const data = await request<ApiDayTask[]>(`/days/${date}/all-tasks`);
+    const data = await request<ApiDayTask[]>(`${PATH}/${date}/all-tasks`);
     return data.map(mapBlock);
 }
 
 export const createTask = async (payload: CreateBlockPayload): Promise<Task> => {
-    const data = await request<ApiDayTask>("/days/day-tasks", {
+    const data = await request<ApiDayTask>(`${PATH}/day-tasks`, {
         method: "POST",
         body: JSON.stringify(payload),
     });
@@ -65,7 +67,7 @@ export const createTask = async (payload: CreateBlockPayload): Promise<Task> => 
 };
 
 export const updateTask = async (id: number, payload: UpdateBlockPayload): Promise<Task> => {
-    const data = await request<ApiDayTask>(`/days/${id}`, {
+    const data = await request<ApiDayTask>(`${PATH}/${id}`, {
         method: "PUT",
         body: JSON.stringify(payload),
     });
@@ -73,7 +75,7 @@ export const updateTask = async (id: number, payload: UpdateBlockPayload): Promi
 };
 
 export const updateDescription = async (id: number, description: string | null): Promise<Task> => {
-    const data = await request<ApiDayTask>(`/days/${id}/description`, {
+    const data = await request<ApiDayTask>(`${PATH}/${id}/description`, {
         method: "PUT",
         body: JSON.stringify({ description }),
     });
@@ -81,7 +83,7 @@ export const updateDescription = async (id: number, description: string | null):
 };
 
 export const updateTime = async (id: number, time: number): Promise<Task> => {
-    const data = await request<ApiDayTask>(`/days/${id}/time`, {
+    const data = await request<ApiDayTask>(`${PATH}/${id}/time`, {
         method: "PATCH",
         body: JSON.stringify({ time }),
     });
@@ -89,7 +91,7 @@ export const updateTime = async (id: number, time: number): Promise<Task> => {
 };
 
 export const updateTaskActive = async (id: number, isActive: boolean): Promise<Task> => {
-    const data = await request<ApiDayTask>(`/days/${id}/active`, {
+    const data = await request<ApiDayTask>(`${PATH}/${id}/active`, {
         method: "PATCH",
         body: JSON.stringify({ status: isActive }),
     });
@@ -97,13 +99,4 @@ export const updateTaskActive = async (id: number, isActive: boolean): Promise<T
 }
 
 export const deleteTask = (id: number): Promise<void> =>
-    request<void>(`/days/${id}`, { method: "DELETE" });
-
-export const getUser = (): Promise<User> =>
-    request<User>("/days/user");
-
-export const getStatistic = (firstDate: string, lastDate: string): Promise<StatisticBlock[]> =>
-    request<StatisticBlock[]>(`/days/statistic?first_date=${firstDate}&last_date=${lastDate}`);
-
-export const getCircleChart = (firstDate: string, lastDate: string): Promise<CircleBlock[]> =>
-    request<CircleBlock[]>(`/days/circle-statistic?first_date=${firstDate}&last_date=${lastDate}`)
+    request<void>(`${PATH}/${id}`, { method: "DELETE" });

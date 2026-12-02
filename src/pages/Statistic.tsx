@@ -3,7 +3,7 @@ import BlockStatistic from "../features/statisticBlocks/BlockStatistic";
 import TypeOfDatePicker, { PickerType } from "../components/TypeOfDatePicker/TypeOfDatePicker";
 import Sidebar from "../features/sidebar/Sidebar";
 import {useState, useEffect, useRef} from "react"
-import { getStatistic, getCircleChart } from "../api/tasks";
+import { getStatistic, getCircleChart } from "../api/statistic";
 import { fillWeek } from "../utils/fillWeek";
 import { StatisticBlock, CircleBlock } from "../types/block";
 import CircleChart from "../features/statisticBlocks/CircleChart";

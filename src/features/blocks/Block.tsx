@@ -2,7 +2,7 @@ import EditBlockForm from "./EditBlockForm";
 import ProgresBar from "../../components/ProgresBar/ProgresBar";
 import BlockNote from "./BlockNote";
 import { useState } from "react";
-import { updateTime, updateTask, updateDescription, UpdateBlockPayload } from "../../api/tasks";
+import { updateTask, updateDescription, UpdateBlockPayload } from "../../api/tasks";
 
 import { Task } from "../../types/block";
 import { useSortable } from "@dnd-kit/sortable";
@@ -26,7 +26,6 @@ function Block({ block, deleteBlock, isEditing, refreshTasks }: BlockProps) {
     const [target, setTarget] = useState(block.target);
     const [title, setTitle] = useState(block.title);
     const [description, setDescription] = useState(block.description ?? "");
-    const [isTimeUpdating, setIsTimeUpdating] = useState(false);
     const [isActive, setIsActive] = useState(block.isActive);
 
     const {

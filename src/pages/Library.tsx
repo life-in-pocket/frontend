@@ -1,39 +1,48 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Sidebar from "../features/sidebar/Sidebar";
 import Book from "../features/books/Book";
 import CreateBook from "../features/books/CreateBook";
+import { createBook, deleteBook, getBooks } from "../api/books";
 import { BookType } from "../types/book";
 
 function Library() {
 
-    const [books, setBooks] = useState<BookType[]>([
-        {
-            id: 1,
-            title: "1984",
-            description: "A dystopian novel",
-            actualPage: 120,
-            totalPage: 334,
-        },
-    ]);
+    const [books, setBooks] = useState<BookType[]>([]);
     const [isEditing, setIsEditing] = useState<boolean>(false);
 
+    useEffect(() => {
+
+        getBooks().then((books) => {
+            setBooks(books);
+        }).catch((error) => {
+            console.error("Failed to load books:", error);
+        });
+
+    }, []);
+
+
     const handleCreateBook = (title: string, actualPage: number, totalPage: number, image?: string) => {
-        setBooks((prevBooks) => [
+
+        createBook({ title, actualPage, totalPage, image }).then((newBook) => {
+            setBooks((prevBooks) => [
             ...prevBooks,
-            {
-                id: prevBooks.length + 1,
-                title,
-                description: "",
-                actualPage,
-                totalPage,
-                image,
-            },
+            newBook
         ]);
-    };
+        }).catch((error) => {
+            console.error("Failed to create book:", error);
+        });
+    }
 
     const handleDeleteBook = (idBook: number) => {
-        let newBooks = books.filter((book) => idBook != book.id);
-        setBooks(newBooks);
+
+        deleteBook(idBook).then(() => {
+            console.log(`Book with ID ${idBook} deleted successfully.`);
+            let newBooks = books.filter((book) => idBook != book.id);
+            setBooks(newBooks);
+        }).catch((error) => {
+            console.error(`Failed to delete book with ID ${idBook}:`, error);
+        });
+
     }
 
     return (
