@@ -1,6 +1,7 @@
 import { useState, useEffect, useMemo } from "react";
 import Calendar from "./Calendar";
 import { PickerType } from "../TypeOfDatePicker/TypeOfDatePicker";
+import { BankType } from "../TypeOfBankPicker/TypeOfBankPicker";
 
 function formatDate(date: Date): string {
   const year = date.getFullYear();

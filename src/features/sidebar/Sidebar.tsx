@@ -44,6 +44,11 @@ function Sidebar() {
                             Library
                         </NavLink>
                     </li>
+                    <li>
+                        <NavLink to="/bank" className={navLinkClass}>
+                            Bank
+                        </NavLink>
+                    </li>
                 </ul>
             </nav>
 

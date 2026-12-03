@@ -6,6 +6,7 @@ import Modal from './pages/Modal';
 import Statistic from "./pages/Statistic";
 import VerifyPage from "./pages/VerifyPage";
 import Library from "./pages/Library";
+import Bank from "./pages/Bank";
 
 function ProtectedRoute({ children }: { children: React.ReactNode }): React.ReactNode {
   const token = getToken();
@@ -39,6 +40,11 @@ function App() {
         <Route path="/library" element={
           <ProtectedRoute>
             <Library />
+          </ProtectedRoute>
+        } />
+        <Route path="/bank" element={
+          <ProtectedRoute>
+            <Bank />
           </ProtectedRoute>
         } />
         <Route path="*" element={<Navigate to="/pocket" replace />} />

@@ -15,28 +15,57 @@ interface UpdateBookPayload {
     image?: string;
 }
 
-export const getBooks = async (): Promise<BookType[]> => {
-    const data = await request<BookType[]>("/library/books");
-    return data;
+interface BookResponse {
+    id: number;
+    title: string;
+    actual_page: number;
+    total_page: number;
+    image_url: string;
 }
 
+const PATH = "/library";
+
+const toBook = (book: BookResponse): BookType => ({
+    id: book.id,
+    title: book.title,
+    actualPage: book.actual_page,
+    totalPage: book.total_page,
+    image: book.image_url,
+    description: "",
+});
+
+const toBookPayload = (payload: CreateBookPayload | UpdateBookPayload) => ({
+    title: payload.title,
+    actual_page: payload.actualPage,
+    total_page: payload.totalPage,
+    image_url: payload.image?.trim() || "https://placehold.co/400x600?text=Book",
+});
+
+export const getBooks = async (): Promise<BookType[]> => {
+    const data = await request<BookResponse[]>(`${PATH}/books`);
+    return data.map(toBook);
+};
+
 export const createBook = async (payload: CreateBookPayload): Promise<BookType> => {
-    const data = await request<BookType>("/library/book-create", {
+    const data = await request<BookResponse>(`${PATH}/book-create`, {
         method: "POST",
-        body: JSON.stringify(payload),
+        body: JSON.stringify(toBookPayload(payload)),
     });
-    return data;
+    return toBook(data);
 };
 
 export const deleteBook = (id: number): Promise<void> =>
-    request<void>(`/library/book-delete/${id}`, { 
-        method: "DELETE" 
+    request<void>(`${PATH}/book-delete/${id}`, {
+        method: "DELETE",
     });
 
-export const updateBook = async (id: number, payload: UpdateBookPayload): Promise<BookType> => {
-    const data = await request<BookType>(`/library/book-update/${id}`, {
+export const updateBook = async (
+    id: number,
+    payload: UpdateBookPayload,
+): Promise<BookType> => {
+    const data = await request<BookResponse>(`${PATH}/book-update/${id}`, {
         method: "PATCH",
-        body: JSON.stringify(payload),
+        body: JSON.stringify(toBookPayload(payload)),
     });
-    return data;
-}
+    return toBook(data);
+};
