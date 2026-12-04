@@ -1,7 +1,7 @@
 import type { FormEvent, MouseEvent, ReactNode } from "react";
 
 export const FormInputClass =
-  "p-2 border-2 rounded-xl bg-light text-text-dark outline-none focus:border-second-accent focus:shadow-[0_0_5px_var(--color-second-accent)] hover:border-second-accent";
+  "p-2 border-2 rounded-xl bg-light text-dark outline-none focus:border-second-accent focus:shadow-[0_0_5px_var(--color-second-accent)] hover:border-second-accent";
 
 export const FormContainerClass = "flex items-center gap-2";
 

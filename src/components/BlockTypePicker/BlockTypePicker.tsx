@@ -5,6 +5,7 @@ const OPTIONS: { value: BlockType; label: string }[] = [
   { value: "tasks", label: "Tasks" },
   { value: "books", label: "Books" },
   { value: "finance", label: "Finance" },
+  { value: "history", label: "History" },
   { value: "statistics", label: "Statistics" },
 ];
 

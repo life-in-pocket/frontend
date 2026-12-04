@@ -1,4 +1,4 @@
-export const BLOCK_TYPES = ["tasks", "books", "finance", "statistics"] as const;
+export const BLOCK_TYPES = ["tasks", "books", "finance", "statistics", "history"] as const;
 
 export type BlockType = (typeof BLOCK_TYPES)[number];
 

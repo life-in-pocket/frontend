@@ -5,6 +5,7 @@ import CardHeader from "../../components/Card/CardHeader";
 import EditFinanceForm from "./EditFinanceForm";
 import { formatIsoDate } from "../../utils/formatDate";
 import type { FinanceEntry, FinanceFormValues, FinanceType } from "../../types/finance";
+import AddFinanceRow from "./AddFinanceRow";
 
 const TYPE_LABELS: Record<FinanceType, string> = {
   balance: "Balance",
@@ -79,6 +80,14 @@ function FinanceBlock({ entry, isEditing, onUpdate, onDelete }: FinanceBlockProp
           onClose={() => setIsFormOpen(false)}
           onDelete={onDelete}
           onSave={handleSave}
+        />
+      )}
+
+      {!isEditing && isFormOpen && (
+        <AddFinanceRow
+          entry={entry}
+          onClose={() => setIsFormOpen(false)}
+          onSubmit={handleSave}
         />
       )}
     </div>

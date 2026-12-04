@@ -1,12 +1,16 @@
 import { useEffect, useRef, useState } from "react";
 import TypeOfFinancePicker from "../../components/TypeOfFinancePicker/TypeOfFinancePicker";
-import type { FinanceType } from "../../types/finance";
 import FinanceMonthPicker from "./FinanceMonthPicker";
 import FinanceBlock from "./FinanceBlock";
 import CreateFinance from "./CreateFinance";
 import { loadFinanceEntries, saveFinanceEntries } from "./financeStorage";
 import { formatDate } from "../../utils/formatDate";
-import type { FinanceDraft, FinanceEntry, FinanceFormValues } from "../../types/finance";
+import type {
+  FinanceDraft,
+  FinanceEntry,
+  FinanceFormValues,
+  FinanceType,
+} from "../../types/finance";
 
 const SECTION_LABELS: Record<FinanceType, string> = {
   balance: "Balance",
@@ -81,7 +85,7 @@ function FinanceSection({ isEditing }: FinanceSectionProps) {
   });
 
   const sectionLabel = SECTION_LABELS[pickerType];
-  const total = visibleEntries.reduce((sum, entry) => sum + entry.amount, 0);
+  const total: number = visibleEntries.reduce((sum, entry) => sum + entry.amount, 0);
 
   return (
     <div className="flex flex-col gap-6 px-8 pb-8">

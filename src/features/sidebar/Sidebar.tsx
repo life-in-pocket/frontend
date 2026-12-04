@@ -8,6 +8,7 @@ const NAV_ITEMS: { type: BlockType; label: string }[] = [
   { type: "tasks", label: "Tasks" },
   { type: "books", label: "Books" },
   { type: "finance", label: "Finance" },
+  { type: "history", label: "History" },
   { type: "statistics", label: "Statistics" },
 ];
 

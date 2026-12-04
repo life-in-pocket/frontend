@@ -9,6 +9,7 @@ const TasksSection = lazy(() => import("../features/tasks/TasksSection"));
 const BooksSection = lazy(() => import("../features/books/BooksSection"));
 const FinanceSection = lazy(() => import("../features/finance/FinanceSection"));
 const StatisticsSection = lazy(() => import("../features/statistics/StatisticsSection"));
+const HistorySection = lazy(() => import("../features/history/HistorySection"));
 
 const DEFAULT_BLOCK_TYPE: BlockType = "tasks";
 
@@ -28,7 +29,7 @@ function Pocket() {
     setSearchParams({ type: nextType }, { replace: true });
   };
 
-  const canEdit = blockType !== "statistics";
+  const canEdit = blockType !== "statistics" && blockType !== "history";
 
   return (
     <AppLayout>
@@ -54,6 +55,7 @@ function Pocket() {
           {blockType === "tasks" && <TasksSection isEditing={isEditing} />}
           {blockType === "books" && <BooksSection isEditing={isEditing} />}
           {blockType === "finance" && <FinanceSection isEditing={isEditing} />}
+          {blockType === "history" && <HistorySection />}
           {blockType === "statistics" && <StatisticsSection />}
         </Suspense>
       </section>
