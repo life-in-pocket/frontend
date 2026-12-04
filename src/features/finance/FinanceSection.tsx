@@ -1,9 +1,12 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import TypeOfFinancePicker from "../../components/TypeOfFinancePicker/TypeOfFinancePicker";
 import type { FinanceType } from "../../types/finance";
 import FinanceMonthPicker from "./FinanceMonthPicker";
+import FinanceBlock from "./FinanceBlock";
+import CreateFinance from "./CreateFinance";
+import { loadFinanceEntries, saveFinanceEntries } from "./financeStorage";
 import { formatDate } from "../../utils/formatDate";
-import type { FinanceEntry } from "../../types/finance";
+import type { FinanceDraft, FinanceEntry, FinanceFormValues } from "../../types/finance";
 
 const SECTION_LABELS: Record<FinanceType, string> = {
   balance: "Balance",
@@ -16,10 +19,26 @@ interface DateRange {
   lastDate: string;
 }
 
-function FinanceSection() {
+const moneyFormatter = new Intl.NumberFormat("uk-UA", {
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2,
+});
+
+interface FinanceSectionProps {
+  isEditing: boolean;
+}
+
+function FinanceSection({ isEditing }: FinanceSectionProps) {
   const [pickerType, setPickerType] = useState<FinanceType>("outcome");
   const [range, setRange] = useState<DateRange | null>(null);
-  const [entries] = useState<FinanceEntry[]>([]);
+  const [entries, setEntries] = useState<FinanceEntry[]>(loadFinanceEntries);
+  const nextId = useRef(
+    entries.reduce((maxId, entry) => Math.max(maxId, entry.id), 0) + 1,
+  );
+
+  useEffect(() => {
+    saveFinanceEntries(entries);
+  }, [entries]);
 
   const handleDateChange = (firstDate: Date, lastDate: Date) => {
     setRange({
@@ -28,8 +47,41 @@ function FinanceSection() {
     });
   };
 
-  const visibleEntries = entries.filter((entry) => entry.type === pickerType);
+  const handleCreate = (values: FinanceDraft) => {
+    const today = formatDate(new Date());
+
+    setEntries((previous) => [
+      ...previous,
+      {
+        id: nextId.current++,
+        ...values,
+        type: pickerType,
+        startDate: range?.firstDate ?? today,
+        endDate: range?.lastDate ?? today,
+      },
+    ]);
+  };
+
+  const handleUpdate = (id: number, values: FinanceFormValues) => {
+    setEntries((previous) =>
+      previous.map((entry) => (entry.id === id ? { ...entry, ...values } : entry)),
+    );
+    setPickerType(values.type);
+  };
+
+  const handleDelete = (id: number) => {
+    setEntries((previous) => previous.filter((entry) => entry.id !== id));
+  };
+
+  const visibleEntries = entries.filter((entry) => {
+    if (entry.type !== pickerType) return false;
+    if (!range) return true;
+
+    return entry.startDate <= range.lastDate && entry.endDate >= range.firstDate;
+  });
+
   const sectionLabel = SECTION_LABELS[pickerType];
+  const total = visibleEntries.reduce((sum, entry) => sum + entry.amount, 0);
 
   return (
     <div className="flex flex-col gap-6 px-8 pb-8">
@@ -39,29 +91,36 @@ function FinanceSection() {
       </header>
 
       <section aria-labelledby="finance-section-title" className="flex flex-col gap-4">
-        <h2 id="finance-section-title" className="text-[2rem] font-semibold">
-          {sectionLabel}
+        <h2
+          id="finance-section-title"
+          className="text-center text-[2.5rem] font-bold text-second-accent"
+        >
+          <span className="sr-only">{sectionLabel} total: </span>
+          {moneyFormatter.format(total)}
         </h2>
 
-        {visibleEntries.length === 0 ? (
-          <p className="italic text-primary">
+        {visibleEntries.length === 0 && (
+          <p className="text-center italic text-primary">
             {range
               ? `No ${sectionLabel.toLowerCase()} entries for ${range.firstDate} — ${range.lastDate}.`
               : `No ${sectionLabel.toLowerCase()} entries yet.`}
+            {isEditing ? " Click the plus card to add one." : ""}
           </p>
-        ) : (
-          <ul className="flex flex-col gap-4">
-            {visibleEntries.map((entry) => (
-              <li
-                key={entry.id}
-                className="flex items-center justify-between rounded-2xl border-4 border-accent bg-sidebar p-4"
-              >
-                <span>{entry.title}</span>
-                <span>{entry.amount}</span>
-              </li>
-            ))}
-          </ul>
         )}
+
+        <div className="grid grid-cols-[repeat(auto-fill,minmax(20rem,1fr))] auto-rows-55 items-start gap-6">
+          {visibleEntries.map((entry) => (
+            <FinanceBlock
+              key={entry.id}
+              entry={entry}
+              isEditing={isEditing}
+              onUpdate={handleUpdate}
+              onDelete={() => handleDelete(entry.id)}
+            />
+          ))}
+
+          <CreateFinance onCreate={handleCreate} isEditing={isEditing} />
+        </div>
       </section>
     </div>
   );

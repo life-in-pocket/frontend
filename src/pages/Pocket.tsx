@@ -28,7 +28,7 @@ function Pocket() {
     setSearchParams({ type: nextType }, { replace: true });
   };
 
-  const canEdit = blockType === "tasks" || blockType === "books";
+  const canEdit = blockType !== "statistics";
 
   return (
     <AppLayout>
@@ -53,7 +53,7 @@ function Pocket() {
         >
           {blockType === "tasks" && <TasksSection isEditing={isEditing} />}
           {blockType === "books" && <BooksSection isEditing={isEditing} />}
-          {blockType === "finance" && <FinanceSection />}
+          {blockType === "finance" && <FinanceSection isEditing={isEditing} />}
           {blockType === "statistics" && <StatisticsSection />}
         </Suspense>
       </section>
