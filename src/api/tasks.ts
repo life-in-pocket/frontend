@@ -1,6 +1,5 @@
 import request from "./client";
-import type { Task } from "../types/block";
-import type { User } from "../types/user";
+import type { Task } from "../types/task";
 
 interface ApiTask {
     id: number;

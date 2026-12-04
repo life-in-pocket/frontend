@@ -1,7 +1,8 @@
 import { useState } from "react";
+import type { FormEvent } from "react";
 import BlockForm from "../BlockForm/BlockForm";
 import CardFormFields from "./CardFormFields";
-import { CardFormValues, clamp, parseNumber } from "./cardFormUtils";
+import { clamp, parseNumber, type CardFormValues } from "./cardFormUtils";
 
 interface CardCreateFormProps {
     formTitle: string;
@@ -46,7 +47,7 @@ function CardCreateForm({
     const [image, setImage] = useState(initialValues.image ?? "");
     const [isActive, setIsActive] = useState(initialValues.isActive ?? false);
 
-    const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+    const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
         event.preventDefault();
 
         onCreate({

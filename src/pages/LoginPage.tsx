@@ -56,7 +56,7 @@ function LoginPage() {
   const [error, setError] = useState<string | null>(null)
   const navigate = useNavigate()
 
-  const handleFormSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+  const handleFormSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
     login({email, password})

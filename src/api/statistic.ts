@@ -1,5 +1,5 @@
 import request from "./client";
-import type { StatisticBlock, CircleBlock } from "../types/block";
+import type { StatisticBlock, CircleBlock } from "../types/statistic";
 
 const PATH = "/statistic";
 export const getStatistic = (firstDate: string, lastDate: string): Promise<StatisticBlock[]> =>

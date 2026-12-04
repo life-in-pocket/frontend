@@ -6,7 +6,7 @@ import CardHeader from "../../components/Card/CardHeader";
 import CardText from "../../components/Card/CardText";
 import CardProgress from "../../components/Card/CardProgress";
 import EditBookForm from "./EditBookForm";
-import { BookType } from "../../types/book";
+import type { BookType } from "../../types/book";
 import { updateBook } from "../../api/books";
 
 interface BookProps {

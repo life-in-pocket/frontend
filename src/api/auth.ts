@@ -1,5 +1,4 @@
 import request from "./client";
-import type { User } from "../types/user";
 
 export interface LoginResponse {
   access_token: string;

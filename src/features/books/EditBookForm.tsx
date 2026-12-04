@@ -1,5 +1,6 @@
-import CardEditForm, { CardEditValues } from "../../components/Card/CardEditForm";
-import { BookType } from "../../types/book";
+import CardEditForm from "../../components/Card/CardEditForm";
+import type { CardEditValues } from "../../components/Card/CardEditForm";
+import type { BookType } from "../../types/book";
 
 interface EditBookFormProps {
     onClose: () => void;

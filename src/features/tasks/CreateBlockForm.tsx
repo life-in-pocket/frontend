@@ -1,5 +1,5 @@
 import CardCreateForm from "../../components/Card/CardCreateForm";
-import { CardFormValues } from "../../components/Card/cardFormUtils";
+import type { CardFormValues } from "../../components/Card/cardFormUtils";
 
 interface CreateBlockFormProps {
     onCreate: (title: string, time: number, target: number) => void;
