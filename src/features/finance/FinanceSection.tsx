@@ -3,8 +3,8 @@ import TypeOfFinancePicker from "../../components/TypeOfFinancePicker/TypeOfFina
 import FinanceMonthPicker from "./FinanceMonthPicker";
 import FinanceBlock from "./FinanceBlock";
 import CreateFinance from "./CreateFinance";
-import { loadFinanceEntries, saveFinanceEntries } from "./financeStorage";
 import { formatDate } from "../../utils/formatDate";
+import { getFinance, createFinance, updateFinance, deleteFinance } from "../../api/finance";
 import type {
   FinanceDraft,
   FinanceEntry,
@@ -33,16 +33,38 @@ interface FinanceSectionProps {
 }
 
 function FinanceSection({ isEditing }: FinanceSectionProps) {
+  const [total, setTotal] = useState(0);
   const [pickerType, setPickerType] = useState<FinanceType>("outcome");
   const [range, setRange] = useState<DateRange | null>(null);
-  const [entries, setEntries] = useState<FinanceEntry[]>(loadFinanceEntries);
+  const [entries, setEntries] = useState<FinanceEntry[]>([]);
   const nextId = useRef(
     entries.reduce((maxId, entry) => Math.max(maxId, entry.id), 0) + 1,
   );
 
   useEffect(() => {
-    saveFinanceEntries(entries);
-  }, [entries]);
+    getFinance(new Date(range?.firstDate ?? 0), new Date(range?.lastDate ?? 0))
+      .then((fetchedEntries) => {
+        setEntries(fetchedEntries);
+        nextId.current =
+          fetchedEntries.reduce((maxId, entry) => Math.max(maxId, entry.id), 0) + 1;
+      })
+      .catch((error) => {
+        console.error("Error fetching finance entries:", error);
+      });
+  }, [entries, range]);
+
+  
+  const visibleEntries = entries.filter((entry) => {
+    if (entry.type !== pickerType) return false;
+    if (!range) return true;
+
+    return entry.startDate <= range.lastDate && entry.endDate >= range.firstDate;
+  });
+
+  useEffect(() => {
+    const newTotal = visibleEntries.reduce((sum, entry) => sum + entry.amount, 0);
+    setTotal(newTotal);
+  }, [visibleEntries]);
 
   const handleDateChange = (firstDate: Date, lastDate: Date) => {
     setRange({
@@ -77,15 +99,7 @@ function FinanceSection({ isEditing }: FinanceSectionProps) {
     setEntries((previous) => previous.filter((entry) => entry.id !== id));
   };
 
-  const visibleEntries = entries.filter((entry) => {
-    if (entry.type !== pickerType) return false;
-    if (!range) return true;
-
-    return entry.startDate <= range.lastDate && entry.endDate >= range.firstDate;
-  });
-
   const sectionLabel = SECTION_LABELS[pickerType];
-  const total: number = visibleEntries.reduce((sum, entry) => sum + entry.amount, 0);
 
   return (
     <div className="flex flex-col gap-6 px-8 pb-8">
@@ -99,7 +113,6 @@ function FinanceSection({ isEditing }: FinanceSectionProps) {
           id="finance-section-title"
           className="text-center text-[2.5rem] font-bold text-second-accent"
         >
-          <span className="sr-only">{sectionLabel} total: </span>
           {moneyFormatter.format(total)}
         </h2>
 
