@@ -1,12 +1,18 @@
 import { useEffect, useState } from "react";
 import HistoryRow from "./HistoryRow";
 import type { History } from "../../types/history";
+import { historyFinance } from "../../api/finance";
+import { formatDate } from "../../utils/formatDate";
 
 function HistorySection() {
   const [historyData, setHistoryData] = useState<History[]>([]);
 
   useEffect(() => {
-    // Fetch history data from your API or local storage
+    historyFinance(formatDate(new Date()))
+      .then((history) => setHistoryData(history))
+      .catch((error) => {
+        console.error("Error fetching finance history:", error);
+      });
   }, []);
     
   return (

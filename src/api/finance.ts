@@ -1,42 +1,106 @@
-import { FinanceEntry } from "../types/finance";
+import type { FinanceEntry, FinanceFormValues, FinanceType } from "../types/finance";
+import type { History } from "../types/history";
 import request from "./client";
 
-const PATH = "/finance"
-export const getFinance = (first_date: Date, last_date: Date): Promise<FinanceEntry[]> => {
-    return request<FinanceEntry[]>(`${PATH}?first_date=${first_date}&last_date=${last_date}`)
+interface ApiFinance {
+    id: number;
+    title: string;
+    amount: number;
+    finance_type: string;
+    start_date: string;
+    end_date: string;
 }
 
-export const createFinance = (entry: Omit<FinanceEntry, "id">): Promise<FinanceEntry> => {
-    return request<FinanceEntry>(`${PATH}/create-finance-block`, {
+interface ApiHistoryRow {
+    id: number;
+    title: string;
+    amount: number;
+    finance_type: string;
+    current_date: string;
+}
+
+const PATH = "/finance";
+
+const toFinanceEntry = (entry: ApiFinance): FinanceEntry => ({
+    id: entry.id,
+    title: entry.title,
+    amount: entry.amount,
+    type: entry.finance_type as FinanceType,
+    startDate: entry.start_date,
+    endDate: entry.end_date,
+});
+
+const toFinancePayload = (values: FinanceFormValues) => ({
+    title: values.title,
+    amount: values.amount,
+    finance_type: values.type,
+    start_date: values.startDate,
+    end_date: values.endDate,
+});
+
+export const getFinance = async (
+    firstDate: string,
+    lastDate: string,
+): Promise<FinanceEntry[]> => {
+    const entries = await request<ApiFinance[]>(
+        `${PATH}/?first_date=${encodeURIComponent(firstDate)}&last_date=${encodeURIComponent(lastDate)}`,
+    );
+    return entries.map(toFinanceEntry);
+};
+
+export const createFinance = async (entry: FinanceFormValues): Promise<FinanceEntry> => {
+    const created = await request<ApiFinance>(`${PATH}/create-finance-block`, {
         method: "POST",
-        body: JSON.stringify(entry),
-    })
-}
+        body: JSON.stringify(toFinancePayload(entry)),
+    });
+    return toFinanceEntry(created);
+};
 
-export const updateFinance = (entry: FinanceEntry): Promise<FinanceEntry> => {
-    return request<FinanceEntry>(`${PATH}/update-finance-block/${entry.id}`, {
+export const updateFinance = async (
+    id: number,
+    entry: FinanceFormValues,
+): Promise<FinanceEntry> => {
+    const updated = await request<ApiFinance>(`${PATH}/update-finance-block/${id}`, {
         method: "PUT",
-        body: JSON.stringify(entry),
-    })
-}
+        body: JSON.stringify(toFinancePayload(entry)),
+    });
+    return toFinanceEntry(updated);
+};
 
 export const deleteFinance = (id: number): Promise<void> => {
     return request<void>(`${PATH}/delete-finance-block/${id}`, {
         method: "DELETE",
-    })
-}
+    });
+};
 
 export const getMoneyBalance = (): Promise<number> => {
-    return request<number>(`${PATH}/money`)
-}
+    return request<number>(`${PATH}/money`);
+};
 
-export const updateMoneyBalance = (amount: number): Promise<number> => {
-    return request<number>(`${PATH}/change-amount/{finance_id}`, {
-        method: "PUT",
-        body: JSON.stringify({ amount }),
-    })
-}
+export const updateMoneyBalance = async (
+    id: number,
+    amount: number,
+    currentDate: string,
+): Promise<FinanceEntry> => {
+    const updated = await request<ApiFinance>(
+        `${PATH}/change-amount/${id}?current_date=${encodeURIComponent(currentDate)}`,
+        {
+            method: "PATCH",
+            body: JSON.stringify({ amount }),
+        },
+    );
+    return toFinanceEntry(updated);
+};
 
-export const historyFinance = (): Promise<FinanceEntry[]> => {
-    return request<FinanceEntry[]>(`${PATH}/history?first_date`)
-}
+export const historyFinance = async (currentDate: string): Promise<History[]> => {
+    const rows = await request<ApiHistoryRow[]>(
+        `${PATH}/history?current_date=${encodeURIComponent(currentDate)}`,
+    );
+    return rows.map((row) => ({
+        id: row.id,
+        typeOfFinance: row.finance_type,
+        name: row.title,
+        amount: row.amount,
+        date: row.current_date,
+    }));
+};

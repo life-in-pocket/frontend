@@ -1,4 +1,4 @@
-import type { FinanceEntry, FinanceFormValues, FinanceType } from "../../types/finance";
+import type { FinanceFormValues, FinanceType } from "../../types/finance";
 
 export interface FinanceFormState {
   title: string;
@@ -27,15 +27,3 @@ export function toFinanceValues(state: FinanceFormState): FinanceFormValues {
   };
 }
 
-export function addAmountToEntry(
-  entry: FinanceEntry,
-  amountToAdd: number,
-): FinanceFormValues {
-  return {
-    title: entry.title,
-    amount: entry.amount + Math.max(0, amountToAdd),
-    type: entry.type,
-    startDate: entry.startDate,
-    endDate: entry.endDate,
-  };
-}

@@ -40,10 +40,17 @@ interface FinanceBlockProps {
   entry: FinanceEntry;
   isEditing: boolean;
   onUpdate: (id: number, values: FinanceFormValues) => void;
+  onAddAmount: (entry: FinanceEntry, amount: number) => void;
   onDelete: () => void;
 }
 
-function FinanceBlock({ entry, isEditing, onUpdate, onDelete }: FinanceBlockProps) {
+function FinanceBlock({
+  entry,
+  isEditing,
+  onUpdate,
+  onAddAmount,
+  onDelete,
+}: FinanceBlockProps) {
   const [isFormOpen, setIsFormOpen] = useState(false);
 
   const handleSave = (values: FinanceFormValues) => {
@@ -85,9 +92,8 @@ function FinanceBlock({ entry, isEditing, onUpdate, onDelete }: FinanceBlockProp
 
       {!isEditing && isFormOpen && (
         <AddFinanceRow
-          entry={entry}
           onClose={() => setIsFormOpen(false)}
-          onSubmit={handleSave}
+          onSubmit={(amount) => onAddAmount(entry, amount)}
         />
       )}
     </div>

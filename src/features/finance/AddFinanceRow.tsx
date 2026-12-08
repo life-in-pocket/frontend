@@ -2,16 +2,14 @@ import { useState } from "react";
 import type { FormEvent } from "react";
 import BlockForm from "../../components/BlockForm/BlockForm";
 import AddFinanceFormFields from "./AddFinanceFormFields";
-import { addAmountToEntry, parseAmount } from "./financeFormUtils";
-import type { FinanceEntry, FinanceFormValues } from "../../types/finance";
+import { parseAmount } from "./financeFormUtils";
 
 interface AddFinanceRowProps {
-  entry: FinanceEntry;
   onClose: () => void;
-  onSubmit: (values: FinanceFormValues) => void;
+  onSubmit: (amount: number) => void;
 }
 
-function AddFinanceRow({ entry, onClose, onSubmit }: AddFinanceRowProps) {
+function AddFinanceRow({ onClose, onSubmit }: AddFinanceRowProps) {
   const [amount, setAmount] = useState("");
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
@@ -20,7 +18,7 @@ function AddFinanceRow({ entry, onClose, onSubmit }: AddFinanceRowProps) {
     const amountToAdd = parseAmount(amount);
     if (amountToAdd <= 0) return;
 
-    onSubmit(addAmountToEntry(entry, amountToAdd));
+    onSubmit(amountToAdd);
     onClose();
   };
 
