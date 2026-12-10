@@ -1,13 +1,7 @@
-import { useState, useEffect, useMemo } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Calendar from "./Calendar";
-import { PickerType } from "../TypeOfDatePicker/TypeOfDatePicker";
-
-function formatDate(date: Date): string {
-  const year = date.getFullYear();
-  const month = String(date.getMonth() + 1).padStart(2, "0");
-  const day = String(date.getDate()).padStart(2, "0");
-  return `${year}-${month}-${day}`;
-}
+import type { PickerType } from "../../types/period";
+import { formatDate } from "../../utils/formatDate";
 
 function getBounds(type: PickerType, date: Date): [Date, Date] {
   switch (type) {
@@ -46,27 +40,33 @@ interface DateRangePickerProps {
   onSave: (startDate: Date, endDate: Date) => void;
 }
 
-export default function DateRangePicker({ type, onSave }: DateRangePickerProps) {
+function DateRangePicker({ type, onSave }: DateRangePickerProps) {
   const [currentDate, setCurrentDate] = useState<Date>(() => new Date());
   const [isCalendarOpen, setIsCalendarOpen] = useState<boolean>(false);
 
   const [startDate, endDate] = useMemo(
     () => getBounds(type, currentDate),
-    [type, currentDate]
+    [type, currentDate],
   );
 
   const dateToShow = useMemo(
     () => formatPeriodLabel(type, startDate, endDate),
-    [type, startDate, endDate]
+    [type, startDate, endDate],
   );
 
+  const onSaveRef = useRef(onSave);
+
   useEffect(() => {
-    onSave(startDate, endDate);
-  }, [startDate, endDate, onSave]);
+    onSaveRef.current = onSave;
+  }, [onSave]);
+
+  useEffect(() => {
+    onSaveRef.current(startDate, endDate);
+  }, [startDate, endDate]);
 
   const shiftPeriod = (direction: -1 | 1) => {
-    setCurrentDate((prev) => {
-      const next = new Date(prev);
+    setCurrentDate((previous) => {
+      const next = new Date(previous);
       switch (type) {
         case "week":
           next.setDate(next.getDate() + direction * 7);
@@ -107,7 +107,10 @@ export default function DateRangePicker({ type, onSave }: DateRangePickerProps) 
             strokeLinejoin="round"
           />
         </svg>
-        <span onClick={() => setIsCalendarOpen((prev) => !prev)} className="cursor-pointer font-semibold">
+        <span
+          onClick={() => setIsCalendarOpen((previous) => !previous)}
+          className="cursor-pointer font-semibold"
+        >
           {dateToShow}
         </span>
         <svg
@@ -138,3 +141,4 @@ export default function DateRangePicker({ type, onSave }: DateRangePickerProps) 
   );
 }
 
+export default DateRangePicker;

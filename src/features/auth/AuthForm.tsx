@@ -2,7 +2,7 @@ import type { FormEvent, ReactNode } from "react";
 import loginImg from "../../assets/images/loginImg.jpg";
 
 export const AuthInputClass =
-  "mb-4 bg-white p-4 text-dark text-[1rem] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--second-accent-color)";
+  "mb-4 bg-white p-4 text-dark text-[1rem] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-second-accent";
 
 interface AuthFormProps {
   onSubmit: (event: FormEvent<HTMLFormElement>) => void;
@@ -32,7 +32,7 @@ function AuthForm({ onSubmit, error, fields, submitLabel, footer, isActive }: Au
           {isActive &&
           <button
             type="submit"
-            className="mt-15 cursor-pointer bg-second-accent p-4 text-xl hover:bg-(--second-accent-color-hover) disabled:cursor-not-allowed disabled:opacity-60"
+            className="mt-15 cursor-pointer bg-second-accent p-4 text-xl hover:bg-second-accent-hover disabled:cursor-not-allowed disabled:opacity-60"
           >
             {submitLabel}
           </button>

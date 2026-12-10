@@ -1,4 +1,5 @@
 import { useState } from "react";
+import type { FormEvent } from "react";
 import { register } from "../api/auth";
 import AuthForm, {AuthInputClass} from "../features/auth/AuthForm";
 import { Link, useNavigate } from "react-router-dom";
@@ -74,7 +75,7 @@ function RegisterPage() {
     const [error, setError] = useState<string | null>(null)
     const navigate = useNavigate()
 
-    const handleFormSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+    const handleFormSubmit = (event: FormEvent<HTMLFormElement>) => {
       event.preventDefault();
 
       if (password !== passwordConfirm) {

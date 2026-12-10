@@ -1,5 +1,6 @@
-import CardEditForm, { CardEditValues } from "../../components/Card/CardEditForm";
-import { UpdateBlockPayload } from "../../api/tasks";
+import CardEditForm from "../../components/Card/CardEditForm";
+import type { CardEditValues } from "../../components/Card/CardEditForm";
+import type { UpdateBlockPayload } from "../../api/tasks";
 
 interface EditBlockFormProps {
     onClose: () => void;

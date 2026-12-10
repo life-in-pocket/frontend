@@ -1,5 +1,5 @@
 import CardCreateForm from "../../components/Card/CardCreateForm";
-import { CardFormValues } from "../../components/Card/cardFormUtils";
+import type { CardFormValues } from "../../components/Card/cardFormUtils";
 
 interface CreateBookFormProps {
     onCreate: (title: string, actualPage: number, totalPage: number, image?: string) => void;

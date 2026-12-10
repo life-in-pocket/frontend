@@ -6,9 +6,11 @@ Web client for Pocket, a personal task and time-tracking app. Built with React, 
 
 - Registration with email verification
 - Login and protected routes
-- Task blocks with time tracking and targets
-- Notes for each task
-- Statistics with weekly, monthly and yearly views and charts
+- One unified Pocket workspace with a block-type filter:
+  - Tasks with time tracking, targets and notes
+  - Books with reading progress
+  - Finance entries by balance, income and outcome
+  - Statistics with weekly, monthly and yearly views and charts
 
 ## Tech Stack
 
@@ -18,6 +20,7 @@ Web client for Pocket, a personal task and time-tracking app. Built with React, 
 - React Router
 - Tailwind CSS v4
 - Recharts (statistics charts)
+- dnd-kit (task card ordering)
 
 ## Project Structure
 
@@ -26,9 +29,16 @@ frontend/
 ├── src/
 │   ├── api/           # Request client and API functions
 │   ├── assets/        # Images and static files
-│   ├── components/    # Reusable UI (DatePicker, ProgressBar, BlockForm)
-│   ├── features/      # Feature modules (auth, blocks, sidebar, statistics)
-│   ├── pages/         # Route pages (Login, Register, Verify, Modal, Statistic)
+│   ├── components/    # Reusable UI (Card, TabPicker, DatePicker, forms)
+│   ├── features/      # Feature modules
+│   │   ├── auth/
+│   │   ├── books/
+│   │   ├── finance/
+│   │   ├── layout/    # Shared page layout
+│   │   ├── sidebar/
+│   │   ├── statistics/
+│   │   └── tasks/
+│   ├── pages/         # Route pages (Login, Register, Verify, Pocket)
 │   ├── types/         # Shared TypeScript types
 │   ├── utils/         # Helpers
 │   └── main.tsx
@@ -71,8 +81,16 @@ npm run preview
 | `/login` | Login | Public |
 | `/register` | Register | Public |
 | `/verify-email` | Email verification result | Public |
-| `/pocket` | Daily task blocks | Authenticated |
-| `/statistics` | Statistics | Authenticated |
+| `/pocket` | Unified workspace (defaults to tasks) | Authenticated |
+| `/pocket?type=tasks` | Tasks section | Authenticated |
+| `/pocket?type=books` | Books section | Authenticated |
+| `/pocket?type=finance` | Finance section | Authenticated |
+| `/pocket?type=statistics` | Statistics section | Authenticated |
+| `/library` | Redirects to `/pocket?type=books` | Public redirect |
+| `/bank`, `/finance` | Redirect to `/pocket?type=finance` | Public redirect |
+| `/statistics` | Redirects to `/pocket?type=statistics` | Public redirect |
+
+The selected block type is stored in the `type` query parameter, so a section can be linked to or reloaded directly.
 
 ## Authentication
 

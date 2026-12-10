@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+import type { FormEvent } from "react";
+import { useState } from "react";
 import BlockForm from "../../components/BlockForm/BlockForm";
 
 interface BlockNoteProps {
@@ -13,7 +14,7 @@ interface BlockNoteProps {
 function BlockNote({ onClose, onSave, block }: BlockNoteProps) {
     const [description, setDescription] = useState(block.description);
 
-    const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+    const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
         event.preventDefault();
         onSave(description);
         onClose();
@@ -36,7 +37,7 @@ function BlockNote({ onClose, onSave, block }: BlockNoteProps) {
                 value={description}
                 onChange={(event) => setDescription(event.target.value)}
                 placeholder="Write note..."
-                className="h-90 w-full resize-none p-2 text-xl outline-none focus:border-second-accent focus:shadow-[0_0_5px_var(--second-accent-color)]"
+                className="h-90 w-full resize-none p-2 text-xl outline-none focus:border-second-accent focus:shadow-[0_0_5px_var(--color-second-accent)]"
             />
         </BlockForm>
     );
