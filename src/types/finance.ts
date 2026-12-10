@@ -1,4 +1,4 @@
-export type FinanceType = "balance" | "income" | "outcome";
+export type FinanceType = "income" | "outcome";
 
 export interface FinanceEntry {
   id: number;

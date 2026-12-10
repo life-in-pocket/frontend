@@ -92,10 +92,9 @@ export const updateMoneyBalance = async (
     return toFinanceEntry(updated);
 };
 
-export const historyFinance = async (currentDate: string): Promise<History[]> => {
-    const rows = await request<ApiHistoryRow[]>(
-        `${PATH}/history?current_date=${encodeURIComponent(currentDate)}`,
-    );
+export const historyFinance = async (currentDate?: string): Promise<History[]> => {
+    const query = currentDate ? `?current_date=${encodeURIComponent(currentDate)}` : "";
+    const rows = await request<ApiHistoryRow[]>(`${PATH}/history${query}`);
     return rows.map((row) => ({
         id: row.id,
         typeOfFinance: row.finance_type,

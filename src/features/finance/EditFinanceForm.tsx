@@ -16,7 +16,7 @@ interface EditFinanceFormProps {
 function EditFinanceForm({ entry, onSave, onDelete, onClose }: EditFinanceFormProps) {
   const [values, setValues] = useState<FinanceFormState>({
     title: entry.title,
-    amount: String(entry.amount),
+    amount: String(Math.abs(entry.amount)),
     type: entry.type,
     startDate: entry.startDate,
     endDate: entry.endDate,

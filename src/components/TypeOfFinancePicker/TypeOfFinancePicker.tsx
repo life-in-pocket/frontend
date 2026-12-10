@@ -2,7 +2,6 @@ import TabPicker from "../TabPicker/TabPicker";
 import type { FinanceType } from "../../types/finance";
 
 const OPTIONS: { value: FinanceType; label: string }[] = [
-  { value: "balance", label: "Balance" },
   { value: "income", label: "Income" },
   { value: "outcome", label: "Outcome" },
 ];

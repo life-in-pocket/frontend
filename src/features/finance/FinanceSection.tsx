@@ -20,7 +20,6 @@ import type {
 } from "../../types/finance";
 
 const SECTION_LABELS: Record<FinanceType, string> = {
-  balance: "Balance",
   income: "Income",
   outcome: "Outcome",
 };

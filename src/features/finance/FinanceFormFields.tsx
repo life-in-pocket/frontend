@@ -1,13 +1,6 @@
 import type { ReactNode } from "react";
 import { FormInputClass } from "../../components/BlockForm/BlockForm";
-import type { FinanceType } from "../../types/finance";
 import type { FinanceFormState } from "./financeFormUtils";
-
-const TYPE_OPTIONS: { value: FinanceType; label: string }[] = [
-  { value: "balance", label: "Balance" },
-  { value: "income", label: "Income" },
-  { value: "outcome", label: "Outcome" },
-];
 
 interface FormRowProps {
   htmlFor: string;

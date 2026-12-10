@@ -8,25 +8,21 @@ import type { FinanceEntry, FinanceFormValues, FinanceType } from "../../types/f
 import AddFinanceRow from "./AddFinanceRow";
 
 const TYPE_LABELS: Record<FinanceType, string> = {
-  balance: "Balance",
   income: "Income",
   outcome: "Outcome",
 };
 
 const TYPE_BADGE_CLASS: Record<FinanceType, string> = {
-  balance: "bg-second-accent/20 text-second-accent",
   income: "bg-accept/20 text-accept",
   outcome: "bg-reject/20 text-reject",
 };
 
 const TYPE_AMOUNT_CLASS: Record<FinanceType, string> = {
-  balance: "text-light",
   income: "text-accept",
   outcome: "text-reject",
 };
 
 const TYPE_SIGN: Record<FinanceType, string> = {
-  balance: "",
   income: "+",
   outcome: "−",
 };
@@ -72,7 +68,7 @@ function FinanceBlock({
 
           <p className={`text-3xl font-bold ${TYPE_AMOUNT_CLASS[entry.type]}`}>
             {TYPE_SIGN[entry.type]}
-            {amountFormatter.format(entry.amount)}
+            {amountFormatter.format(Math.abs(entry.amount))}
           </p>
 
           <p className="text-base text-light/70">
